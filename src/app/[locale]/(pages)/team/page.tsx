@@ -22,7 +22,7 @@ export default function Team() {
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <motion.h1
-          className="text-6xl md:text-8xl font-bebas text-white mb-4"
+          className="text-6xl md:text-8xl font-bebas text-foreground mb-4"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -33,7 +33,7 @@ export default function Team() {
           </span>
         </motion.h1>
         <motion.p
-          className="text-gray-400 text-lg max-w-2xl mx-auto px-4"
+          className="text-muted text-lg max-w-2xl mx-auto px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
@@ -69,7 +69,7 @@ export default function Team() {
               transition={{ duration: 0.8, delay: 0.2 }}
             />
 
-            <h2 className="relative text-5xl md:text-6xl font-bebas text-center text-white">
+            <h2 className="relative text-5xl md:text-6xl font-bebas text-center text-foreground">
               {/* Decorative brackets */}
               <motion.span
                 className="text-primary mr-4"
@@ -140,9 +140,9 @@ export default function Team() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <div className="h-px w-16 bg-gradient-to-r from-transparent to-white/20" />
+              <div className="h-px w-16 bg-gradient-to-r from-transparent to-foreground/20" />
               <div className="w-2 h-2 rounded-full bg-primary/50" />
-              <div className="h-px w-16 bg-gradient-to-l from-transparent to-white/20" />
+              <div className="h-px w-16 bg-gradient-to-l from-transparent to-foreground/20" />
             </motion.div>
           )}
         </section>
@@ -156,7 +156,7 @@ export default function Team() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <p className="text-gray-500 text-sm">
+        <p className="text-muted text-sm">
           {t("team.join-cta")}
         </p>
       </motion.div>

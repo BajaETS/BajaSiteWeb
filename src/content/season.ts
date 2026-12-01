@@ -20,6 +20,7 @@ export const SEASON: Season = {
   year: 2026,
 
   logo: '/logo2026.png',
+  logoLight: '/logo2026-light.png',
   logoWidth: 2160,
   logoHeight: 822,
 

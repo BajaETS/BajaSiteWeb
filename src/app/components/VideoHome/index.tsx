@@ -25,8 +25,8 @@ export function VideoHome() {
   }, []);
 
   return (
-      <div className="relative w-full h-screen z-0 overflow-hidden">
-        <div className='bg-gradient-to-t from-black from-10% absolute bottom-0 w-screen z-10 h-[105%]'></div>
+      <div id="hero-video" className="relative w-full h-screen z-0 overflow-hidden">
+        <div className='bg-gradient-to-t from-background from-10% absolute bottom-0 w-screen z-10 h-[105%]'></div>
         <video
           className='
             absolute

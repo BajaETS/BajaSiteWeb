@@ -101,7 +101,7 @@ export default function Timeline({
         onClick={handleTrackClick}
       >
         {/* Timeline track background */}
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-white/10 rounded-full" />
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-foreground/25 rounded-full" />
 
         {/* Progress fill */}
         <div
@@ -112,7 +112,7 @@ export default function Timeline({
         {/* Timeline dots */}
         <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between items-center pointer-events-none">
           <div className="w-2 h-2 rounded-full bg-primary" />
-          <div className="w-2 h-2 rounded-full bg-white/30" />
+          <div className="w-2 h-2 rounded-full bg-foreground/50" />
         </div>
 
         {/* Car indicator - simplified, no framer motion for positioning */}
@@ -143,17 +143,17 @@ export default function Timeline({
 
           {/* Drag hint - on top */}
           {!isDragging && (
-            <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white/40 whitespace-nowrap">
+            <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-muted whitespace-nowrap">
               {dragHint}
             </div>
           )}
         </div>
 
         {/* Year markers */}
-        <div className="absolute -bottom-6 left-0 text-xs 2xl:text-sm text-white/50 font-bebas">
+        <div className="absolute -bottom-6 left-0 text-xs 2xl:text-sm text-muted font-bebas">
           {newestYear}
         </div>
-        <div className="absolute -bottom-6 right-0 text-xs 2xl:text-sm text-white/50 font-bebas">
+        <div className="absolute -bottom-6 right-0 text-xs 2xl:text-sm text-muted font-bebas">
           {oldestYear}
         </div>
       </div>

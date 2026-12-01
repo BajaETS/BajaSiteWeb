@@ -18,7 +18,7 @@ const Ranking = (props: TRankingProps) => {
 
     return (
         <Tooltip text={details}>
-            <div className="flex w-min font-bebas bg-black shadow-md">
+            <div className="flex w-min font-bebas bg-background text-foreground shadow-md">
                 <div className="flex flex-col p-2">
                     <p className="m-0 p-0 text ">
                         {category}

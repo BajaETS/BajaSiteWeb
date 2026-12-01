@@ -57,8 +57,7 @@ const config = {
         nav: '115px',
       },
       colors: {
-        // Every colour on the site comes from src/theme/tokens.mjs.
-        // `primary` is the Baja red and is used site-wide.
+        // Brand colours from src/theme/tokens.mjs.
         primary: COLORS.red,
         brand: {
           red: COLORS.red,
@@ -68,10 +67,21 @@ const config = {
           'orange-light': COLORS.orangeLight,
           'orange-pale': COLORS.orangePale,
         },
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+
+        // Semantic colours defined in globals.css.
+        // These adapt to the currently active theme.
+        background: 'rgb(var(--background) / <alpha-value>)',
+        foreground: 'rgb(var(--foreground) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        'surface-raised': 'rgb(var(--surface-raised) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        secondary: 'rgb(var(--secondary) / <alpha-value>)',
+        border: 'rgb(var(--border) / <alpha-value>)',
+        'tier-platinum': 'rgb(var(--tier-platinum) / <alpha-value>)',
+        'tier-gold': 'rgb(var(--tier-gold) / <alpha-value>)',
+        'tier-silver': 'rgb(var(--tier-silver) / <alpha-value>)',
+        'tier-bronze': 'rgb(var(--tier-bronze) / <alpha-value>)',
+        'accent-red': 'rgb(var(--accent-red) / <alpha-value>)',
       },
     },
   },

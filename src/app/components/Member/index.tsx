@@ -101,23 +101,23 @@ export default function Member(props: MemberWithAnimationProps) {
             isHovered ? "opacity-50" : "opacity-100"
           }`}
         >
-          <p className="text-white font-bebas text-xl md:text-2xl">{name}</p>
-          <p className="text-gray-400 text-sm">{roles}</p>
+          <p className="text-foreground font-bebas text-xl md:text-2xl">{name}</p>
+          <p className="text-muted text-sm">{roles}</p>
         </div>
       </motion.div>
 
       {/* Popup Modal */}
       {isOpen && (
         <MemberPopup onClose={() => setIsOpen(false)} image={image}>
-          <h1 className="text-2xl font-bebas mb-2 text-primary">{name}</h1>
-          <div className="space-y-2 text-gray-300">
+          <h1 className="text-2xl font-bebas mb-2 text-accent-red">{name}</h1>
+          <div className="space-y-2 text-secondary">
             <p className="text-lg">{program}</p>
             <p>
-              <span className="text-primary">{t("role")}:</span> {roles}
+              <span className="text-accent-red">{t("role")}:</span> {roles}
             </p>
             {nickname && (
               <p>
-                <span className="text-primary">{t("nickname")}:</span> {nickname}
+                <span className="text-accent-red">{t("nickname")}:</span> {nickname}
               </p>
             )}
           </div>
@@ -131,13 +131,14 @@ export default function Member(props: MemberWithAnimationProps) {
               rel="noopener noreferrer"
             >
               <Image
+                className="social-icon"
                 src="/Footer/linkedInLogoWhite.png"
                 alt="LinkedIn"
                 width={24}
                 height={24}
                 priority={false}
               />
-              <span className="text-white text-sm">{t("connect-linkedin")}</span>
+              <span className="text-foreground text-sm">{t("connect-linkedin")}</span>
             </a>
           )}
         </MemberPopup>

@@ -21,7 +21,7 @@ export default function MemberPopup(props: TMemberPopup) {
         onClick={onClose}
       >
         <motion.div
-          className="w-[90%] md:w-auto text-white p-6 md:p-8 bg-gradient-to-br from-neutral-900 to-neutral-800 rounded-3xl relative max-w-[750px] shadow-2xl border border-white/10"
+          className="w-[90%] md:w-auto text-foreground p-6 md:p-8 bg-gradient-to-br from-surface to-surface-raised rounded-3xl relative max-w-[750px] shadow-2xl border border-foreground/10"
           initial={{ opacity: 0, scale: 0.8, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 50 }}
@@ -38,12 +38,18 @@ export default function MemberPopup(props: TMemberPopup) {
 
           {/* Close button */}
           <motion.button
-            className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-brand-orange/30 transition-colors"
+            className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-foreground/10 hover:bg-brand-orange/30 transition-colors"
             onClick={onClose}
             whileHover={{ scale: 1.1, rotate: 90 }}
             whileTap={{ scale: 0.9 }}
           >
-            <Image src="/x-white.png" width={20} height={20} alt="Close" />
+            <Image
+              className="theme-icon"
+              src="/x-white.png"
+              width={20}
+              height={20}
+              alt="Close"
+            />
           </motion.button>
 
           <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">

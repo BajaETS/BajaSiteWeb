@@ -21,24 +21,24 @@ import type { SponsorTierId } from "@/content/types";
  */
 const tierAccents: Record<SponsorTierId, { color: string; glow: string; badge: string }> = {
   platinum: {
-    color: "text-gray-200",
+    color: "text-tier-platinum",
     glow: "rgba(229, 231, 235, 0.35)",
-    badge: "bg-gray-300/20 text-gray-200 border-gray-300/30",
+    badge: "bg-tier-platinum/20 text-tier-platinum border-tier-platinum/30",
   },
   gold: {
-    color: "text-amber-400",
+    color: "text-tier-gold",
     glow: "rgba(251, 191, 36, 0.35)",
-    badge: "bg-amber-400/20 text-amber-400 border-amber-400/30",
+    badge: "bg-tier-gold/20 text-tier-gold border-tier-gold/30",
   },
   silver: {
-    color: "text-gray-400",
+    color: "text-tier-silver",
     glow: "rgba(156, 163, 175, 0.3)",
-    badge: "bg-gray-400/20 text-gray-300 border-gray-400/30",
+    badge: "bg-tier-silver/20 text-tier-silver border-tier-silver/30",
   },
   bronze: {
-    color: "text-brand-orange",
+    color: "text-tier-bronze",
     glow: "rgba(247, 153, 0, 0.3)",
-    badge: "bg-brand-orange/20 text-brand-orange border-brand-orange/30",
+    badge: "bg-tier-bronze/20 text-tier-bronze border-tier-bronze/30",
   },
 };
 
@@ -78,7 +78,7 @@ export default function Partners() {
           {t('partners.title')}
         </motion.h1>
         <motion.p
-          className="text-gray-400 text-lg max-w-2xl mx-auto px-4"
+          className="text-muted text-lg max-w-2xl mx-auto px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
@@ -150,7 +150,7 @@ export default function Partners() {
                 transition={{ duration: 0.8, delay: 0.2 }}
               />
 
-              <h2 className="relative text-5xl md:text-6xl font-bebas text-center text-white">
+              <h2 className="relative text-5xl md:text-6xl font-bebas 	text-center text-foreground">
                 {/* Decorative brackets */}
                 <motion.span
                   className={`${accent.color} mr-4`}
@@ -228,9 +228,9 @@ export default function Partners() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="h-px w-16 bg-gradient-to-r from-transparent to-white/20" />
+                <div className="h-px w-16 bg-gradient-to-r from-transparent to-foreground/20" />
                 <div className="w-2 h-2 rounded-full bg-primary/50" />
-                <div className="h-px w-16 bg-gradient-to-l from-transparent to-white/20" />
+                <div className="h-px w-16 bg-gradient-to-l from-transparent to-foreground/20" />
               </motion.div>
             )}
           </section>
@@ -245,7 +245,7 @@ export default function Partners() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <p className="text-gray-500 text-sm italic">
+        <p className="text-muted text-sm italic">
           {t('partners.message-short')}
         </p>
       </motion.div>

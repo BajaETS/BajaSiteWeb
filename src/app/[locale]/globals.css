@@ -4,13 +4,88 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The site is dark-only by design; there is no light theme to switch to. */
+
+/* Semantic theme colours.
+   Dark mode is the default to preserve the original site appearance.
+   RGB channels allow Tailwind to support opacity modifiers. */
+:root {
+  color-scheme: dark;
+
+  --background: 0 0 0;
+  --foreground: 255 255 255;
+  --surface: 23 23 23;
+  --surface-raised: 38 38 38;
+  --muted: 156 163 175;
+  --secondary: 209 213 219;
+  --border: 64 64 64;
+  --accent-red: 255 64 64;
+  /* Sponsorship tier colours */
+  --tier-platinum: 229 231 235;
+  --tier-gold: 251 191 36;
+  --tier-silver: 156 163 175;
+  --tier-bronze: 247 153 0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: 245 245 245;
+  --foreground: 23 23 23;
+  --surface: 255 255 255;
+  --surface-raised: 229 229 229;
+  --muted: 82 82 82;
+  --secondary: 64 64 64;
+  --border: 212 212 212;
+  --accent-red: 153 0 0;
+  /* Sponsorship tier colours */
+  --tier-platinum: 100 116 139;
+  --tier-gold: 161 98 7;
+  --tier-silver: 82 82 82;
+  --tier-bronze: 180 83 9;
+}
+/* Adapt monochrome social icons to light backgrounds. */
+:root[data-theme="light"] .social-icon,
+:root[data-theme="light"] .theme-icon {
+  filter: invert(1);
+}
+
+/* Theme-aware logo variants */
+.logo-light {
+  display: none;
+}
+
+/* Sponsor cards preserve contrast with original logo assets */
+.partner-card {
+  background-color: rgb(23 23 23 / 0.6);
+}
+
+:root[data-theme="light"] .partner-card {
+  background-color: rgb(38 38 38);
+}
+
+/* History card backgrounds */
+.history-card {
+  background-image: linear-gradient(to bottom, #262626, #171717);
+}
+
+:root[data-theme="light"] .history-card {
+  background-image: linear-gradient(to bottom, #d4d4d4, #e5e5e5);
+}
+
+:root[data-theme="light"] [data-over-hero="false"] .logo-default {
+  display: none;
+}
+
+:root[data-theme="light"] [data-over-hero="false"] .logo-light {
+  display: block;
+}
+
 body {
-  color: white;
+  color: rgb(var(--foreground));
   /* Contain child margins (e.g. the nav offset) so they don't collapse through
      to <html> and expose an untextured strip at the top of the page. */
   display: flow-root;
-  background-color: black;
+  background-color: rgb(var(--background));
   /* Offroad-terrain backdrop: a subtle topographic contour texture over the
      black base, with faint warm/red "dust" glows in opposite corners.
      The texture tiles and scrolls; the glows stay pinned to the viewport. */
