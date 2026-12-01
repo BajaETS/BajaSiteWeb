@@ -40,8 +40,8 @@ const CompetitionCard: React.FC<{ competition: Competition; index: number }> = (
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: index * 0.12, ease: EASE }}
       whileHover={{ y: -6 }}
-      className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-white/5
-                 bg-neutral-900 shadow-lg transition-colors duration-300 [will-change:transform]
+      className="group relative isolate flex flex-col overflow-hidden rounded-2xl border 	border-foreground/5
+                 bg-surface shadow-lg transition-colors duration-300 [will-change:transform]
                  hover:border-brand-orange/40 hover:shadow-2xl hover:shadow-primary/10"
     >
       {/* Top accent bar that sweeps in on hover */}
@@ -59,14 +59,14 @@ const CompetitionCard: React.FC<{ competition: Competition; index: number }> = (
           {/* Soft fade so the photo blends into the solid card body below.
              Extends past the bottom edge (-bottom-6) so the solid end always
              covers the seam even while the image scales during hover. */}
-          <div className="pointer-events-none absolute inset-x-0 -bottom-6 h-3/4 bg-gradient-to-t from-neutral-900 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 -bottom-6 h-3/4 bg-gradient-to-t from-surface to-transparent" />
         </div>
       )}
 
       {/* Title + results always sit on the solid card body, never over the photo */}
       <div className="p-5 sm:p-6">
-        <p className="text-xs uppercase tracking-wider text-gray-400 sm:text-sm">{localizedDate}</p>
-        <h3 className="mb-4 font-bebas text-4xl leading-none text-white transition-colors duration-300 group-hover:text-brand-orange-pale sm:text-5xl">
+        <p className="text-xs uppercase tracking-wider text-muted sm:text-sm">{localizedDate}</p>
+        <h3 className="mb-4 font-bebas text-4xl leading-none text-foreground transition-colors duration-300 group-hover:text-tier-bronze sm:text-5xl">
           {competition.title}
         </h3>
         <ul className="flex flex-wrap gap-2">
@@ -100,7 +100,7 @@ const YearSection: React.FC<{ yearData: CompetitionYear; index: number }> = ({ y
       {/* Year divider */}
       <div className="mb-8 flex items-center justify-center gap-3 sm:gap-4">
         <div className="h-px w-10 bg-gradient-to-r from-transparent to-primary/60 sm:w-24" />
-        <h3 className="px-1 font-bebas text-4xl text-white sm:text-5xl">{yearData.year}</h3>
+        <h3 className="px-1 font-bebas text-4xl text-foreground sm:text-5xl">{yearData.year}</h3>
         <div className="h-px w-10 bg-gradient-to-l from-transparent to-primary/60 sm:w-24" />
       </div>
 
@@ -136,7 +136,7 @@ const PrizesPage: React.FC = () => {
         transition={{ duration: 0.5 }}
       >
         <motion.h1
-          className="relative inline-block font-bebas text-6xl text-white md:text-8xl"
+          className="relative inline-block font-bebas text-6xl text-foreground md:text-8xl"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}

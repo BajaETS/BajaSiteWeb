@@ -199,6 +199,8 @@
     "tagline": "Made with innovation and passion"
   },
   "nav": {
-    "donate": "Donate"
+    "donate": "Donate",
+    "switchToLightMode": "Switch to light mode",
+    "switchToDarkMode": "Switch to dark mode"
   }
 }

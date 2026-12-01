@@ -42,7 +42,7 @@ export default function LocaleSwitcher() {
               />
             </button>
             {index < routing.locales.length - 1 && (
-              <span className="text-white">|</span>
+              <span className="text-current">|</span>
             )}
           </React.Fragment>
         );

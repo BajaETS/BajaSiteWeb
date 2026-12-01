@@ -25,9 +25,9 @@ export default function HistoryYear({ image, year, text, index = 0 }: HistoryYea
         ease: [0.25, 0.46, 0.45, 0.94],
       }}
       className="flex flex-col items-center p-4 sm:p-5 lg:p-6 rounded-2xl
-                 bg-gradient-to-b from-neutral-800 to-neutral-900
-                 text-gray-100 w-full max-w-xs sm:max-w-sm lg:max-w-md 2xl:max-w-lg m-2
-                 border border-white/5"
+                history-card
+                text-foreground w-full max-w-xs sm:max-w-sm lg:max-w-md 2xl:max-w-lg m-2
+                border border-foreground/5"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -38,7 +38,7 @@ export default function HistoryYear({ image, year, text, index = 0 }: HistoryYea
         transition={{ duration: 0.3 }}
       >
         <div className="absolute inset-0 bg-primary/30 blur-xl rounded-full" />
-        <h2 className="relative text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-bebas text-white px-4 py-1">
+        <h2 className="relative text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-bebas text-foreground px-4 py-1">
           {year}
         </h2>
       </motion.div>
@@ -51,7 +51,7 @@ export default function HistoryYear({ image, year, text, index = 0 }: HistoryYea
           transition={{ delay: 0.2 }}
           className="mb-4 px-4 py-1 bg-primary/20 rounded-full border border-primary/40"
         >
-          <p className="text-primary text-xs sm:text-sm lg:text-base font-medium text-center">
+          <p className="text-accent-red text-xs sm:text-sm lg:text-base font-medium text-center">
             {text}
           </p>
         </motion.div>

@@ -18,9 +18,23 @@ export function MiniLogo() {
   const height = Math.round((SEASON.logoHeight / SEASON.logoWidth) * WIDTH);
 
   return (
-    <div className='fixed top-0 left-0 p-4 z-20 w-auto'>
+    <div className='fixed top-0 left-0 p-4 z-20 w-auto' data-over-hero="false">
       <Link href="/" aria-label="Baja ÉTS">
-        <Image src={SEASON.logo} alt='Baja ÉTS' width={WIDTH} height={height} priority />
+        <Image
+          className="logo-default"
+          src={SEASON.logo}
+          alt="Baja ÉTS"
+          width={WIDTH}
+          height={height}
+          priority
+        />
+        <Image
+          className="logo-light"
+          src={SEASON.logoLight}
+          alt="Baja ÉTS"
+          width={WIDTH}
+          height={height}
+        />
       </Link>
     </div>
   );

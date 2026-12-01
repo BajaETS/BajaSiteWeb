@@ -27,6 +27,8 @@ export type Season = {
   year: number
   /** Path to the season logo under public/, e.g. '/logo2026.png'. */
   logo: string
+  /** Path to the light mode variant of the season logo. */
+  logoLight: string
   /**
    * The logo image's REAL pixel dimensions. Get them by right-clicking the file →
    * Properties → Details. If these do not match the file, the logo renders stretched.

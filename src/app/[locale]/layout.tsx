@@ -27,6 +27,18 @@ import { routing } from "@/i18n/routing";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const themeInitScript = `
+  try {
+    const savedTheme = localStorage.getItem("theme");
+    document.documentElement.setAttribute(
+      "data-theme",
+      savedTheme === "light" ? "light" : "dark"
+    );
+  } catch {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+`;
+
 /**
  * Tells Next.js to build a copy of every page in both languages ahead of time.
  *
@@ -76,8 +88,15 @@ export default async function RootLayout(props: TRootLayoutProps) {
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="bg-black m-0 p-0 text-white">
-      <body className={clsx(inter.className, "bg-black m-0 p-0 text-white")}>
+    <html
+      lang={locale}
+      className="bg-background m-0 p-0 text-foreground"
+      suppressHydrationWarning
+    >
+    <head>
+      <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+    </head>
+      <body className={clsx(inter.className, "bg-background m-0 p-0 text-foreground")}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Menu />
           {children}

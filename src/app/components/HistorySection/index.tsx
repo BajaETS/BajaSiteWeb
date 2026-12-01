@@ -74,7 +74,7 @@ export default function HistorySection() {
         animate={{ opacity: position > 5 ? 1 : 0.3 }}
         transition={{ duration: 0.3 }}
       >
-        <div className="text-white/40 text-4xl">‹</div>
+        <div className="text-foreground/40 text-4xl">‹</div>
       </motion.div>
       <motion.div
         className="absolute right-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
@@ -82,7 +82,7 @@ export default function HistorySection() {
         animate={{ opacity: position < 95 ? 1 : 0.3 }}
         transition={{ duration: 0.3 }}
       >
-        <div className="text-white/40 text-4xl">›</div>
+        <div className="text-foreground/40 text-4xl">›</div>
       </motion.div>
 
       {/* Scrollable container */}

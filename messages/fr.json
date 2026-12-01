@@ -199,6 +199,8 @@
     "tagline": "Créé avec innovation et passion"
   },
   "nav": {
-    "donate": "Donner"
+    "donate": "Donner",
+    "switchToLightMode": "Activer le mode clair",
+    "switchToDarkMode": "Activer le mode sombre"
   }
 }

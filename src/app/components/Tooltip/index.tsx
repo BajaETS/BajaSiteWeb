@@ -16,7 +16,7 @@ const Tooltip = (props: TTooltipProps) => {
     >
       {children}
       {isVisible && text && (
-        <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-max max-w-[10rem] px-3 py-2 text-sm text-white bg-neutral-700 rounded-md shadow-md opacity-100 transition-opacity duration-300 animate-fadeIn">
+        <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-max max-w-[10rem] px-3 py-2 text-sm text-foreground bg-surface-raised border border-foreground/10 rounded-md shadow-md opacity-100 transition-opacity duration-300 animate-fadeIn">
           {text}
         </div>
       )}
