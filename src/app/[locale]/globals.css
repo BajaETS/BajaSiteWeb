@@ -4,25 +4,57 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The site is dark-only by design; there is no light theme to switch to. */
+/* =====================================
+   BAJA ETS - DESIGN TOKENS (DARK & LIGHT)
+===================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #17191C;
+  --foreground: #F5F5F5;
+  --card: #22252A;
+  --border: #383B40;
+  --muted: #A5A5A5;
+  --accent: #F79900;
+  --surface-glow-orange: rgba(247, 153, 0, 0.07);
+  --surface-glow-red: rgba(245, 34, 34, 0.07);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Gris ardoise reposant : évite l'éblouissement tout en restant clairement "light" */
+  --background: #B8BEC7;
+  --foreground: #0E1013;
+  --card: #CFD4DC;
+  --border: #8B93A0;
+  --muted: #2C323B;
+  --accent: #C95B00;
+  --surface-glow-orange: rgba(201, 91, 0, 0.12);
+  --surface-glow-red: rgba(210, 35, 35, 0.10);
+}
+
+/* =====================================
+   GLOBAL BODY & SURFACES
+===================================== */
+
 body {
-  color: white;
-  /* Contain child margins (e.g. the nav offset) so they don't collapse through
-     to <html> and expose an untextured strip at the top of the page. */
+  color: var(--foreground);
+  background-color: var(--background);
   display: flow-root;
-  background-color: black;
-  /* Offroad-terrain backdrop: a subtle topographic contour texture over the
-     black base, with faint warm/red "dust" glows in opposite corners.
-     The texture tiles and scrolls; the glows stay pinned to the viewport. */
+  overflow-x: clip;
+
   background-image:
-    radial-gradient(60% 55% at 12% 8%, theme('colors.brand.orange / 6%'), transparent 60%),
-    radial-gradient(55% 55% at 88% 92%, theme('colors.brand.red / 5%'), transparent 60%),
+    radial-gradient(60% 55% at 12% 8%, var(--surface-glow-orange), transparent 60%),
+    radial-gradient(55% 55% at 88% 92%, var(--surface-glow-red), transparent 60%),
     url("/topography.svg");
+
   background-repeat: no-repeat, no-repeat, repeat;
   background-position: top left, bottom right, center;
   background-size: auto, auto, 600px 600px;
   background-attachment: scroll;
-  overflow-x: clip;
 }
 
 html {
@@ -31,18 +63,46 @@ html {
   overflow-x: hidden;
 }
 
+/* Inversion uniquement sur une classe explicite du logo (jamais sur les photos) */
+[data-theme="light"] .logo-invert {
+  filter: invert(1) hue-rotate(180deg) saturate(2.5);
+}
+
+/* =====================================
+   UTILITY CLASSES
+===================================== */
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  .theme-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .theme-text {
+    color: var(--foreground);
+  }
+
+  .theme-muted {
+    color: var(--muted);
+  }
 }
+
+/* =====================================
+   FONTS
+===================================== */
 
 @font-face {
   font-family: "Bebas";

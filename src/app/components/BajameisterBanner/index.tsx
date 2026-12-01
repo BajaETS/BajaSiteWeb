@@ -11,15 +11,15 @@ import { parseLocalDate } from "@/content/dates";
 const DISMISS_KEY = `bajameister-dismissed-${BAJAMEISTER.date}`;
 
 /**
- * The floating "Bajameister is happening" notification, shown on every page.
+- The floating "Bajameister is happening" notification, shown on every page.
  *
- * It takes care of itself in two ways, so nobody has to remember to remove it:
- *   - it stops appearing the day after the event, based on the date in
- *     src/content/bajameister.ts
- *   - if a visitor closes it, it stays closed for them until the next edition
+- It takes care of itself in two ways, so nobody has to remember to remove it:
+-   - it stops appearing the day after the event, based on the date in
+-     src/content/bajameister.ts
+-   - if a visitor closes it, it stays closed for them until the next edition
  *
- * To stop advertising the event before then, remove <BajameisterBanner /> from
- * src/app/[locale]/layout.tsx.
+- To stop advertising the event before then, remove <BajameisterBanner /> from
+- src/app/[locale]/layout.tsx.
  */
 export function BajameisterBanner() {
   const [isVisible, setIsVisible] = useState(false);
@@ -69,6 +69,7 @@ export function BajameisterBanner() {
   return (
     <AnimatePresence>
       <motion.div
+        data-theme="dark"
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 100 }}
@@ -117,7 +118,7 @@ export function BajameisterBanner() {
                 <h4 className="font-bebas text-xl md:text-2xl text-brand-red leading-tight">
                   {t('title')}
                 </h4>
-                <p className="text-white/70 text-sm md:text-base truncate">
+                <p suppressHydrationWarning className="text-white/70 text-sm md:text-base truncate">
                   {eventDate}
                 </p>
                 <span className="inline-flex items-center text-brand-orange text-sm font-medium mt-1 group-hover:text-brand-orange-light transition-colors">

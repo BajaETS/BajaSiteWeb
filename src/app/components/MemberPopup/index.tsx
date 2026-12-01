@@ -21,6 +21,7 @@ export default function MemberPopup(props: TMemberPopup) {
         onClick={onClose}
       >
         <motion.div
+          data-theme="dark"
           className="w-[90%] md:w-auto text-white p-6 md:p-8 bg-gradient-to-br from-neutral-900 to-neutral-800 rounded-3xl relative max-w-[750px] shadow-2xl border border-white/10"
           initial={{ opacity: 0, scale: 0.8, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

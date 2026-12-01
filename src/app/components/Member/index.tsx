@@ -64,7 +64,7 @@ export default function Member(props: MemberWithAnimationProps) {
               priority={false}
             />
 
-            {/* Name Overlay on Hover */}
+            {/* Name Overlay on Hover (over darkened image) */}
             <div
               className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-300 ${
                 isHovered ? "opacity-100" : "opacity-0"
@@ -95,51 +95,53 @@ export default function Member(props: MemberWithAnimationProps) {
           </div>
         </div>
 
-        {/* Name below the image */}
+        {/* Name & role below the image (on page background) */}
         <div
           className={`mt-4 text-center transition-opacity duration-300 ${
             isHovered ? "opacity-50" : "opacity-100"
           }`}
         >
-          <p className="text-white font-bebas text-xl md:text-2xl">{name}</p>
-          <p className="text-gray-400 text-sm">{roles}</p>
+          <p className="theme-text font-bebas text-xl md:text-2xl">{name}</p>
+          <p className="theme-muted text-sm">{roles}</p>
         </div>
       </motion.div>
 
       {/* Popup Modal */}
       {isOpen && (
         <MemberPopup onClose={() => setIsOpen(false)} image={image}>
-          <h1 className="text-2xl font-bebas mb-2 text-primary">{name}</h1>
-          <div className="space-y-2 text-gray-300">
-            <p className="text-lg">{program}</p>
-            <p>
-              <span className="text-primary">{t("role")}:</span> {roles}
-            </p>
-            {nickname && (
+          <div data-theme="dark">
+            <h1 className="text-2xl font-bebas mb-2 text-primary">{name}</h1>
+            <div className="space-y-2 text-gray-300">
+              <p className="text-lg">{program}</p>
               <p>
-                <span className="text-primary">{t("nickname")}:</span> {nickname}
+                <span className="text-primary">{t("role")}:</span> {roles}
               </p>
+              {nickname && (
+                <p>
+                  <span className="text-primary">{t("nickname")}:</span> {nickname}
+                </p>
+              )}
+            </div>
+
+            {/* LinkedIn Logo */}
+            {linkedin && (
+              <a
+                className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-primary/20 rounded-full hover:bg-brand-orange/40 transition-all"
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="/Footer/linkedInLogoWhite.png"
+                  alt="LinkedIn"
+                  width={24}
+                  height={24}
+                  priority={false}
+                />
+                <span className="text-white text-sm">{t("connect-linkedin")}</span>
+              </a>
             )}
           </div>
-
-          {/* LinkedIn Logo */}
-          {linkedin && (
-            <a
-              className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-primary/20 rounded-full hover:bg-brand-orange/40 transition-all"
-              href={linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Image
-                src="/Footer/linkedInLogoWhite.png"
-                alt="LinkedIn"
-                width={24}
-                height={24}
-                priority={false}
-              />
-              <span className="text-white text-sm">{t("connect-linkedin")}</span>
-            </a>
-          )}
         </MemberPopup>
       )}
     </>

@@ -16,7 +16,7 @@ const SocialLink = (props: TSocialLink) => {
       <div className="absolute inset-0 rounded-full bg-brand-orange/0 group-hover:bg-brand-orange/20 blur-lg transition-all duration-300" />
 
       <Image
-        className="relative opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110"
+        className="relative logo-invert opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110"
         src={image}
         alt={alt}
         width={28}

@@ -7,33 +7,21 @@ import { motion } from "framer-motion";
 import { SPONSORS, SPONSOR_TIERS, TIER_ORDER } from "@/content/sponsors";
 import type { SponsorTierId } from "@/content/types";
 
-/**
- * The sponsors page.
- *
- * There is no sponsor data in this file. Every name, logo and link lives in
- * src/content/sponsors.ts. This file only decides how they are laid out.
- */
-
-/**
- * Tailwind classes per tier. Typed as a full Record, so adding a tier to
- * SponsorTierId without adding its styling here fails the build instead of
- * silently rendering the new tier as bronze.
- */
 const tierAccents: Record<SponsorTierId, { color: string; glow: string; badge: string }> = {
   platinum: {
-    color: "text-gray-200",
+    color: "theme-text",
     glow: "rgba(229, 231, 235, 0.35)",
-    badge: "bg-gray-300/20 text-gray-200 border-gray-300/30",
+    badge: "bg-gray-500/15 theme-text border-gray-500/30",
   },
   gold: {
-    color: "text-amber-400",
+    color: "text-amber-600 dark:text-amber-400",
     glow: "rgba(251, 191, 36, 0.35)",
-    badge: "bg-amber-400/20 text-amber-400 border-amber-400/30",
+    badge: "bg-amber-400/20 text-amber-700 dark:text-amber-400 border-amber-500/30",
   },
   silver: {
-    color: "text-gray-400",
+    color: "theme-muted",
     glow: "rgba(156, 163, 175, 0.3)",
-    badge: "bg-gray-400/20 text-gray-300 border-gray-400/30",
+    badge: "bg-gray-500/15 theme-muted border-gray-500/30",
   },
   bronze: {
     color: "text-brand-orange",
@@ -78,7 +66,7 @@ export default function Partners() {
           {t('partners.title')}
         </motion.h1>
         <motion.p
-          className="text-gray-400 text-lg max-w-2xl mx-auto px-4"
+          className="theme-muted text-lg max-w-2xl mx-auto px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
@@ -150,7 +138,7 @@ export default function Partners() {
                 transition={{ duration: 0.8, delay: 0.2 }}
               />
 
-              <h2 className="relative text-5xl md:text-6xl font-bebas text-center text-white">
+              <h2 className="relative text-5xl md:text-6xl font-bebas text-center theme-text">
                 {/* Decorative brackets */}
                 <motion.span
                   className={`${accent.color} mr-4`}
@@ -245,7 +233,7 @@ export default function Partners() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <p className="text-gray-500 text-sm italic">
+        <p className="theme-muted text-sm italic">
           {t('partners.message-short')}
         </p>
       </motion.div>

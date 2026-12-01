@@ -20,16 +20,16 @@
 
 export const COLORS = {
   /** Baja racing red. The primary brand colour: buttons, accents, the timeline fill. */
-  red: '#ff0200',
+  red: '#E60000',
   /** Darker red. Pressed and hover states on red surfaces. */
-  redDark: '#cc0200',
+  redDark: '#B80000',
   /** Lighter red. The far end of red gradients. */
-  redLight: '#ff4040',
+  redLight: '#FF5555',
 
   /** Signal orange. The secondary accent: link hovers, social icons, highlights. */
-  orange: '#f79900',
+  orange: '#FF9900',
   /** Lighter orange. Gradient partner to `orange`. */
-  orangeLight: '#ffb340',
+  orangeLight: '#FFB84D',
   /** Pale orange. Soft washes and the lightest gradient stop. */
   orangePale: '#ffcf99',
 }

@@ -5,8 +5,8 @@ import { MEDALS } from "@/theme/tokens.mjs"
 import type { MedalType } from "@/content/types"
 
 /**
- * One result chip: category, placing, optional points, and a coloured medal bar.
- * The medal colours come from src/theme/tokens.mjs. Do not hardcode them here.
+- One result chip: category, placing, optional points, and a coloured medal bar.
+- The medal colours come from src/theme/tokens.mjs. Do not hardcode them here.
  */
 const Ranking = (props: TRankingProps) => {
 
@@ -18,9 +18,12 @@ const Ranking = (props: TRankingProps) => {
 
     return (
         <Tooltip text={details}>
-            <div className="flex w-min font-bebas bg-black shadow-md">
+            <div
+                data-theme="dark"
+                className="flex w-min font-bebas bg-black text-white shadow-md"
+            >
                 <div className="flex flex-col p-2">
-                    <p className="m-0 p-0 text ">
+                    <p className="m-0 p-0 text">
                         {category}
                     </p>
                     <p className="m-0 p-0 text-2xl">

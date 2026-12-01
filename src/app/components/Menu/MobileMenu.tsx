@@ -5,6 +5,7 @@ import { useScrollLock } from "usehooks-ts";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import LocaleSwitcher from "../LocaleSwitcher";
+import ThemeToggle from "../ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
 import { DONATE_URL } from "@/content/navigation";
 
@@ -19,6 +20,7 @@ const MobileMenuOverlay = (props: TMenu & { onMenuItemClick: () => void }) => {
 
   return (
     <motion.nav
+      data-theme="dark"
       className='fixed inset-0 bg-black/95 backdrop-blur-sm flex justify-center items-center z-40'
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -45,19 +47,21 @@ const MobileMenuOverlay = (props: TMenu & { onMenuItemClick: () => void }) => {
         >
           <Link
             target="_blank"
-            className="bg-primary px-6 py-2 rounded-full font-bebas hover:bg-brand-orange transition-all"
+            className="bg-primary text-white px-6 py-2 rounded-full font-bebas hover:bg-brand-orange transition-all"
             href={DONATE_URL}
           >
             {donateLabel}
           </Link>
         </motion.li>
         <motion.div
+          className="flex items-center gap-6"
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 40 }}
           transition={{ duration: 0.3, delay: (menuItems.length + 1) * 0.08 }}
         >
           <LocaleSwitcher />
+          <ThemeToggle />
         </motion.div>
       </ul>
     </motion.nav>
@@ -65,6 +69,8 @@ const MobileMenuOverlay = (props: TMenu & { onMenuItemClick: () => void }) => {
 }
 
 const HamburgerButton = ({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) => {
+  const barColor = isOpen ? "bg-white" : "bg-[var(--foreground)]";
+
   return (
     <button
       className='md:hidden z-50 fixed top-5 right-4 w-8 h-8 flex flex-col justify-center items-center gap-[6px] group'
@@ -72,7 +78,7 @@ const HamburgerButton = ({ isOpen, onClick }: { isOpen: boolean; onClick: () => 
       aria-label="Toggle menu"
     >
       <motion.span
-        className="block w-7 h-[2px] bg-white rounded-full origin-center"
+        className={`block w-7 h-[2px] ${barColor} rounded-full origin-center transition-colors`}
         animate={isOpen
           ? { rotate: 45, y: 8 }
           : { rotate: 0, y: 0 }
@@ -80,7 +86,7 @@ const HamburgerButton = ({ isOpen, onClick }: { isOpen: boolean; onClick: () => 
         transition={{ duration: 0.3, ease: "easeInOut" }}
       />
       <motion.span
-        className="block w-7 h-[2px] bg-white rounded-full"
+        className={`block w-7 h-[2px] ${barColor} rounded-full transition-colors`}
         animate={isOpen
           ? { opacity: 0, scaleX: 0 }
           : { opacity: 1, scaleX: 1 }
@@ -88,7 +94,7 @@ const HamburgerButton = ({ isOpen, onClick }: { isOpen: boolean; onClick: () => 
         transition={{ duration: 0.2, ease: "easeInOut" }}
       />
       <motion.span
-        className="block w-7 h-[2px] bg-white rounded-full origin-center"
+        className={`block w-7 h-[2px] ${barColor} rounded-full origin-center transition-colors`}
         animate={isOpen
           ? { rotate: -45, y: -8 }
           : { rotate: 0, y: 0 }

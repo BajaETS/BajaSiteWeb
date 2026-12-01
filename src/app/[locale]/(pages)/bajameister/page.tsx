@@ -9,19 +9,19 @@ import { parseLocalDate } from "@/content/dates";
 import TicketWidget from "@/app/components/TicketWidget";
 
 /**
- * Oktoberfest greens, used only on this page's decorative background.
- * They are not brand colours, so they are not in src/theme/tokens.mjs.
+- Oktoberfest greens, used only on this page's decorative background.
+- They are not brand colours, so they are not in src/theme/tokens.mjs.
  */
 const EVENT_GREEN = "#1a472a";
 const EVENT_GREEN_LIGHT = "#2d5a3d";
 
 /**
- * Positions and timings for the 20 decorative floating particles.
+- Positions and timings for the 20 decorative floating particles.
  *
- * These are fixed values rather than Math.random(). The page is rendered once on the
- * server and again in the browser; random values differ between the two, so React
- * reported a hydration mismatch in the console on every visit. Fixed numbers look the
- * same and render identically in both places.
+- These are fixed values rather than Math.random(). The page is rendered once on the
+- server and again in the browser; random values differ between the two, so React
+- reported a hydration mismatch in the console on every visit. Fixed numbers look the
+- same and render identically in both places.
  */
 const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
   left: ((i * 37) % 100) + (i % 3),
@@ -46,7 +46,7 @@ export default function Bajameister() {
   const googleMapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
 
   return (
-    <main className="h-full overflow-x-hidden">
+    <main data-theme="dark" className="h-full overflow-x-hidden">
       {/* Hero Section with Jagermeister theme */}
       <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
         {/* Animated gradient background - Jagermeister colors */}
@@ -152,7 +152,7 @@ export default function Bajameister() {
             transition={{ delay: 0.6, duration: 0.8 }}
           >
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-red-100/90 text-lg md:text-xl font-bebas">
-              <span>{eventDate}</span>
+              <span suppressHydrationWarning>{eventDate}</span>
               <span className="hidden sm:inline text-brand-red">|</span>
               <span>{t('event-time')}</span>
             </div>

@@ -16,6 +16,7 @@ export default function HistoryYear({ image, year, text, index = 0 }: HistoryYea
 
   return (
     <motion.div
+      data-theme="dark"
       initial={{ opacity: 0, x: 50 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: "-100px" }}

@@ -11,9 +11,9 @@ import type { Competition, CompetitionYear } from "@/content/types";
 const EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 /**
- * Parse a YYYY-MM-DD date as a LOCAL date.
- * `new Date("2026-05-07")` is parsed as UTC midnight, which displays as the previous
- * day for anyone west of Greenwich, including Montreal. Building it from parts avoids that.
+- Parse a YYYY-MM-DD date as a LOCAL date.
+- `new Date("2026-05-07")` is parsed as UTC midnight, which displays as the previous
+- day for anyone west of Greenwich, including Montreal. Building it from parts avoids that.
  */
 function parseLocalDate(iso: string): Date {
   const [y, m, d] = iso.split("-").map(Number);
@@ -35,6 +35,7 @@ const CompetitionCard: React.FC<{ competition: Competition; index: number }> = (
 
   return (
     <motion.div
+      data-theme="dark"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -100,7 +101,7 @@ const YearSection: React.FC<{ yearData: CompetitionYear; index: number }> = ({ y
       {/* Year divider */}
       <div className="mb-8 flex items-center justify-center gap-3 sm:gap-4">
         <div className="h-px w-10 bg-gradient-to-r from-transparent to-primary/60 sm:w-24" />
-        <h3 className="px-1 font-bebas text-4xl text-white sm:text-5xl">{yearData.year}</h3>
+        <h3 className="px-1 font-bebas text-4xl theme-text sm:text-5xl">{yearData.year}</h3>
         <div className="h-px w-10 bg-gradient-to-l from-transparent to-primary/60 sm:w-24" />
       </div>
 
@@ -136,7 +137,7 @@ const PrizesPage: React.FC = () => {
         transition={{ duration: 0.5 }}
       >
         <motion.h1
-          className="relative inline-block font-bebas text-6xl text-white md:text-8xl"
+          className="relative inline-block font-bebas text-6xl theme-text md:text-8xl"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
