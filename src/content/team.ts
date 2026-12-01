@@ -126,14 +126,6 @@ export const TEAM_SECTIONS: TeamSection[] = [
         linkedin: 'https://www.linkedin.com/in/mika-loiselle-ba010b231/',
       },
       {
-        name: 'Antoine Proulx',
-        image: '/Team/Antoine.jpg',
-        programKey: 'team.programs.mechanical-engineering',
-        roleKeys: ['team.roles.mechanics'],
-        nickname: 'Tony (BDT)',
-        linkedin: 'https://www.linkedin.com/in/antoine-proulx-884480231/',
-      },
-      {
         name: 'Adrean Domenko',
         image: '/Team/Adrean Domenko.JPG',
         programKey: 'team.programs.mechanical-engineering',
