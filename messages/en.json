@@ -161,7 +161,10 @@
       "electronics-lead": "Electronics Lead",
       "electronics": "Electronics",
       "ergonomics-lead": "Ergonomics Lead",
-      "clutch-lead": "Clutch Lead"
+      "clutch-lead": "Clutch Lead",
+      "transmission-lead": " transmission lead",
+      "media-lead" : "media lead",
+      "Differential-lead" : "Differential lead"
     }
   },
   "partners": {

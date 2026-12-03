@@ -156,12 +156,15 @@
       "brakes-lead": "Responsable freins",
       "direction-lead": "Responsable direction",
       "cvt-lead": "Responsable CVT",
-      "driveline-lead": "Responsable transmission",
+      "driveline-lead": "Responsable chaine cinématique",
       "suspension-lead": "Responsable suspension",
       "electronics-lead": "Responsable électronique",
       "electronics": "Électronique",
       "ergonomics-lead": "Responsable ergonomie",
-      "clutch-lead": "Responsable clutch"
+      "clutch-lead": "Responsable clutch",
+      "transmission-lead": "Responsable transmission",
+      "media-lead" : "responsable média",
+      "Differential-lead" : "responsable différentiel"
     }
   },
   "partners": {
