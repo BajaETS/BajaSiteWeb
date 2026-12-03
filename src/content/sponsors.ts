@@ -88,7 +88,7 @@ export const SPONSORS: Sponsor[] = [
     tier: 'platinum',
     logo: '/Partners/platinum/osg.png',
     link: 'https://osgcanada.com/osg/',
-    active: true,
+    active: false,
     messageKey: 'partners.platinum-messages.OSG',
   },
   {
